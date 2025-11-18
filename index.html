@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name - Welcome</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --primary-color: #bfa98a; /* warm tan */
+            --secondary-color: #8b6f53; /* darker tan */
+            --background-color: #f6f2ec; /* off-white */
+            --text-color: #111111; /* near black */
+            --card-bg: #ffffff;
+            --muted: #7a6a58;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 2rem;
+        }
+
+        .content {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-text {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            color: transparent;
+            position: relative;
+        }
+
+        .welcome-text::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            animation: lineGrow 0.8s ease-out 0.5s forwards;
+        }
+
+        @keyframes lineGrow {
+            to { width: 200px; }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--muted);
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeIn 0.8s ease 0.3s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 10px rgba(16,20,24,0.06);
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .card:nth-child(1) { animation: fadeInUp 0.8s ease 0.4s forwards; }
+        .card:nth-child(2) { animation: fadeInUp 0.8s ease 0.6s forwards; }
+        .card:nth-child(3) { animation: fadeInUp 0.8s ease 0.8s forwards; }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .card p {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            margin-top: 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow: 0 6px 18px rgba(16,20,24,0.08);
+            opacity: 0;
+            animation: fadeIn 0.8s ease 1s forwards;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(16,20,24,0.12);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-text::after {
+                width: 150px;
+            }
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-mode {
+            --background-color: #1a1a1a;
+            --text-color: #ffffff;
+        }
+
+        .dark-mode .card {
+            background: #2d2d2d;
+        }
+
+        .dark-mode .subtitle {
+            color: #a0aec0;
+        }
+
+        /* Profile Section Styles */
+        .profile-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+            align-items: center;
+        }
+
+        .profile-image {
+            text-align: center;
+        }
+
+        .headshot {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(16,20,24,0.08);
+            border: 3px solid var(--primary-color);
+        }
+
+        .welcome-video {
+            width: 100%;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .intro-video {
+            width: 100%;
+            border-radius: 1rem;
+        }
+
+        .intro-text {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: var(--card-bg);
+            border-radius: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .intro-text h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Hobby Preview Cards */
+        .hobby-preview {
+            text-align: left;
+            overflow: hidden;
+        }
+
+        .hobby-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hobby-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .hobby-link:hover {
+            text-decoration: underline;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .cta-section .cta-button {
+            opacity: 1;
+            animation: none;
+        }
+
+        /* Responsive Design Updates */
+        @media (max-width: 768px) {
+            .profile-section {
+                grid-template-columns: 1fr;
+            }
+
+            .headshot {
+                width: 200px;
+                height: 200px;
+            }
+
+            .cta-section {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Dark Mode Updates */
+        .dark-mode .intro-text {
+            background: var(--card-bg);
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Menu (same on all pages) -->
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="hobbies.html">Hobbies</a></li>
+            <li><a href="discover.html">Discover UMD</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="career.html">Career</a></li>
+            <li><a href="game.html">Game</a></li>
+        </ul>
+    </nav>
+
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+    </button>
+    
+    <div class="container">
+        <div class="content">
+            <h1 class="welcome-text">Welcome to My Homepage</h1>
+            
+            <!-- Profile Section -->
+            <div class="profile-section">
+                <div class="profile-image">
+                    <img src="unnamed (4).jpg" alt="Trayten Vest's Professional Headshot" class="headshot">
+                </div>
+                <div class="welcome-video">
+                    <!-- Embedded YouTube intro video -->
+                    <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:1rem;box-shadow:0 4px 15px rgba(0, 0, 0, 0.1);">
+                        <iframe class="intro-video" src="https://www.youtube.com/embed/IlyOIlyIe18?si=xxj7anugqDzLZ5gt" title="Intro video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Professional Introduction -->
+            <div class="intro-text">
+                <h2>Professional Introduction</h2>
+                <p>Hello! My name is Trayten Vest, a student at the University of Minnesota Duluth studying Marketing and Sales. 
+                I'm passionate about all outdoors activities and would love to join a marketing team in relation to that.</p>
+            </div>
+            
+            <!-- Hobby previews (Backpacking, Snowboarding) -->
+            <section class="hobby-preview-section" aria-label="Featured hobbies">
+                <h2 style="margin-top:2rem; color:var(--accent-color);">Selected Hobbies</h2>
+                <div class="cards" style="margin-top:1rem;">
+                    <div class="card hobby-preview">
+                        <img src="images/Backpack.MIS.jpg" alt="Backpacking" class="hobby-image">
+                        <h3>Backpacking & Hiking</h3>
+                        <p style="color:var(--muted);">Exploring trails and discovering new landscapes is a central passion of mine. Backpacking and hiking provide opportunities for physical challenge, mental clarity, and meaningful connection with the outdoors. I regularly seek out local trails and longer multi-day routes to develop navigation and wilderness skills while recharging away from the daily routine.</p>
+                        <a href="hobbies.html#backpacking" class="hobby-link">View more</a>
+                    </div>
+
+                    <div class="card hobby-preview">
+                        <img src="images/Snowboard.MIS.jpg" alt="Snowboarding" class="hobby-image snow-image">
+                        <h3>Snowboarding</h3>
+                        <p style="color:var(--muted);">Snowboarding is my favorite winter sport. The accessibility of nearby slopes allows me to train frequently, refine technique, and enjoy the community around the sport. Riding the mountain gives me both an adrenaline rush and a creative outlet as I learn new lines and develop greater control in varied snow conditions.</p>
+                        <a href="hobbies.html#snowboarding" class="hobby-link">View more</a>
+                    </div>
+                </div>
+            </section>
+
+            <div class="cta-section">
+                <a href="resume.html" class="cta-button">View My Resume</a>
+                <a href="career.html" class="cta-button">Career Interests</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer (same on all pages) -->
+    <footer>
+        <p>&copy; 2025 Your Name. All rights reserved.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Interactive card clicks
+        function handleCardClick(card) {
+            card.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                card.style.transform = '';
+            }, 200);
+        }
+
+        // CTA button interaction
+        function handleCTAClick(event) {
+            event.preventDefault();
+            const button = event.target;
+            button.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                button.style.transform = '';
+                alert('Thanks for your interest! This feature is coming soon.');
+            }, 200);
+        }
+
+        // Dark mode toggle
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const icon = document.querySelector('.theme-toggle i');
+            if (document.body.classList.contains('dark-mode')) {
+                icon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                icon.classList.replace('fa-sun', 'fa-moon');
+            }
+        }
+
+        // Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Observe all cards
+        document.querySelectorAll('.card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Add mouse movement parallax effect
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.card');
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const cardX = rect.left + rect.width / 2;
+                const cardY = rect.top + rect.height / 2;
+
+                const angleX = (mouseY - cardY) / 30;
+                const angleY = (mouseX - cardX) / -30;
+
+                card.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg)`;
+            });
+        });
+
+        // Reset card rotation when mouse leaves
+        document.addEventListener('mouseleave', () => {
+            document.querySelectorAll('.card').forEach(card => {
+                card.style.transform = '';
+            });
+        });
+    </script>
+</body>
+</html>

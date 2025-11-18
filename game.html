@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trayten Vest - Snowboarder Game</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8b7355;
+            --secondary-color: #d4c4a8;
+            --accent-color: #a0826d;
+            --background-color: #ffffff;
+            --text-color: #1f2937;
+            --card-bg: #faf9f7;
+            --border-color: #d4c4a8;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 6rem 2rem 2rem 2rem;
+        }
+
+        .game-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .game-header h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .game-wrapper {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 2rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #gameCanvas {
+            border: 2px solid var(--primary-color);
+            border-radius: 0.5rem;
+            background: linear-gradient(to bottom, #e8f4f8 0%, #ffffff 50%, #f0f0f0 100%);
+            display: block;
+            cursor: pointer;
+        }
+
+        .game-ui {
+            width: 100%;
+            max-width: 800px;
+            margin-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .score-display {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .start-screen {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(250, 249, 247, 0.98);
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+            max-width: 500px;
+        }
+
+        .start-screen h2 {
+            font-size: 2rem;
+            color: var(--text-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .start-screen p {
+            color: var(--text-color);
+            margin: 0.75rem 0;
+            line-height: 1.6;
+        }
+
+        .instructions {
+            background: var(--background-color);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+
+        .instructions h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .instructions ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .instructions li {
+            padding: 0.5rem 0;
+            color: var(--text-color);
+        }
+
+        .instructions li i {
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+        }
+
+        .start-button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .start-button:hover {
+            background: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .game-over-screen {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(250, 249, 247, 0.98);
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+            display: none;
+        }
+
+        .game-over-screen h2 {
+            font-size: 2rem;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+        }
+
+        .final-score {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin: 1rem 0;
+        }
+
+        .canvas-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        nav {
+            background: var(--card-bg);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+            background: rgba(139, 115, 85, 0.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: var(--card-bg);
+            color: var(--text-color);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            margin-top: 3rem;
+        }
+
+        .music-hint {
+            font-size: 0.78rem;
+            color: var(--text-color);
+            opacity: 0.9;
+            margin-left: 6px;
+            display: inline-block;
+            padding: 4px 6px;
+            border-radius: 6px;
+            background: rgba(250,250,250,0.6);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            color: var(--text-color);
+            z-index: 1001;
+        }
+
+        @media (max-width: 768px) {
+            .game-header h1 {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding: 6rem 1rem 2rem 1rem;
+            }
+
+            #gameCanvas {
+                width: 100%;
+                height: auto;
+            }
+
+            .start-screen, .game-over-screen {
+                padding: 2rem;
+                max-width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Menu -->
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="hobbies.html">Hobbies</a></li>
+            <li><a href="discover.html">Discover UMD</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="career.html">Career</a></li>
+            <li><a href="game.html">Game</a></li>
+        </ul>
+    </nav>
+
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <div class="container">
+        <div class="game-header">
+            <h1>Snowboarder Adventure</h1>
+        </div>
+
+        <div class="game-wrapper">
+            <div class="canvas-container">
+                <canvas id="gameCanvas" width="800" height="600"></canvas>
+                
+                <!-- Background music (place an MP3 at `files/background.mp3`) -->
+                <audio id="bgMusic" src="files/background.mp3" loop preload="auto"></audio>
+                <!-- Small music toggle button (Play / Pause) and volume slider -->
+                <div style="position:absolute;right:12px;bottom:12px;z-index:20;background:var(--card-bg);border:1px solid var(--border-color);padding:8px 10px;border-radius:8px;display:flex;gap:8px;align-items:center;box-shadow:0 4px 10px rgba(0,0,0,0.08);">
+                    <button id="musicToggle" aria-label="Play background music" title="Play/Pause music" style="background:transparent;border:none;cursor:pointer;font-weight:700;">▶︎</button>
+                    <input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="Music volume" style="width:110px;" />
+                    <span class="music-hint" aria-hidden="true">Press M to mute</span>
+                </div>
+                <div class="start-screen" id="startScreen">
+                    <h2>❄️ Snowboarder Adventure ❄️</h2>
+                    <div class="instructions">
+                        <h3>How to Play</h3>
+                        <ul>
+                            <li><i class="fas fa-arrow-left"></i> <strong>Left Arrow</strong> - Move to left lane</li>
+                            <li><i class="fas fa-arrow-right"></i> <strong>Right Arrow</strong> - Move to right lane</li>
+                            <li><i class="fas fa-arrow-up"></i> <strong>Up Arrow</strong> - Hold to jump over rails</li>
+                        </ul>
+                        <p style="margin-top: 1rem; font-size: 0.9rem; color: #666;">
+                            Dodge trees, rocks, and babies by switching lanes. Hold UP to jump over rails. The game gets faster as you progress!
+                        </p>
+                    </div>
+                    <button class="start-button" onclick="startGame()">Start Game</button>
+                </div>
+
+                <div class="game-over-screen" id="gameOverScreen">
+                    <h2>Game Over!</h2>
+                    <p class="final-score">Final Score: <span id="finalScore">0</span></p>
+                    <button class="start-button" onclick="restartGame()">Play Again</button>
+                </div>
+            </div>
+
+            <div class="game-ui">
+                <div class="score-display">Score: <span id="score">0</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Trayten Vest. All rights reserved.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const icon = document.querySelector('.theme-toggle i');
+            if (document.body.classList.contains('dark-mode')) {
+                icon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                icon.classList.replace('fa-sun', 'fa-moon');
+            }
+        }
+
+        // Preload the screenshot face from `images/` and expose it for drawing on the snowboarder
+        (function loadSnowFace(){
+            try {
+                window.snowFaceImage = new Image();
+                window.snowFaceImage.src = 'images/Screenshot 2025-11-17 205931.png';
+                // no crossOrigin needed for local files
+                window.snowFaceImage.onload = function() { /* ready to draw */ };
+                window.snowFaceImage.onerror = function() { window.snowFaceImage = null; };
+            } catch (e) { window.snowFaceImage = null; }
+        })();
+
+        // Game variables
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const startScreen = document.getElementById('startScreen');
+        const gameOverScreen = document.getElementById('gameOverScreen');
+        const scoreDisplay = document.getElementById('score');
+        const finalScoreDisplay = document.getElementById('finalScore');
+
+        // Game state
+        let gameRunning = false;
+        let score = 0;
+        let gameSpeed = 3;
+        let baseSpeed = 3;
+        let obstacleSpawnRate = 120;
+        let frameCount = 0;
+
+        // Lane positions (3 lanes)
+        const laneWidth = canvas.width / 3;
+        const lanes = [laneWidth / 2, laneWidth + laneWidth / 2, laneWidth * 2 + laneWidth / 2];
+
+        // Snowboarder
+        const snowboarder = {
+            x: lanes[1],
+            y: canvas.height - 100,
+            width: 40,
+            height: 60,
+            lane: 1, // 0, 1, or 2
+            targetX: lanes[1],
+            isJumping: false,
+            jumpHeight: 0,
+            maxJumpHeight: 100,
+            jumpSpeed: 6,
+            groundY: canvas.height - 100
+        };
+
+        // Obstacles
+        let obstacles = [];
+        let groundObstacles = [];
+
+        // Input handling
+        const keys = {};
+
+        document.addEventListener('keydown', (e) => {
+            keys[e.key] = true;
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+                e.preventDefault();
+            }
+        });
+
+        document.addEventListener('keyup', (e) => {
+            keys[e.key] = false;
+        });
+
+        // Draw functions
+        function drawSnowboarder() {
+            ctx.save();
+            const y = snowboarder.groundY - snowboarder.jumpHeight;
+            // lateral factor for tilt (-1..1)
+            const lateral = (snowboarder.targetX - snowboarder.x) / laneWidth;
+            const angle = Math.max(-0.5, Math.min(0.5, lateral * 0.6)) - (snowboarder.jumpHeight / snowboarder.maxJumpHeight) * 0.18;
+            const scale = 1 + (snowboarder.jumpHeight / snowboarder.maxJumpHeight) * 0.16;
+
+            ctx.translate(snowboarder.x, y);
+            ctx.rotate(angle);
+            ctx.scale(scale, scale);
+
+            // Soft shadow
+            if (snowboarder.jumpHeight < 5) {
+                ctx.save();
+                ctx.fillStyle = 'rgba(0,0,0,0.22)';
+                ctx.beginPath(); ctx.ellipse(0, 36, 28, 10, 0, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
+            }
+
+            // Board (rounded ends)
+            ctx.save();
+            ctx.fillStyle = '#2b3b42';
+            ctx.strokeStyle = '#1b2529';
+            ctx.lineWidth = 2;
+            const bw = 96, bh = 22; // width/height
+            const bx = -bw/2, by = 0;
+            // rounded rectangle using arcs
+            ctx.beginPath();
+            ctx.moveTo(bx + 14, by - bh/2);
+            ctx.lineTo(bx + bw - 14, by - bh/2);
+            ctx.arc(bx + bw - 14, by, 14, -Math.PI/2, Math.PI/2);
+            ctx.lineTo(bx + 14, by + bh/2);
+            ctx.arc(bx + 14, by, 14, Math.PI/2, -Math.PI/2);
+            ctx.closePath();
+            ctx.fill(); ctx.stroke();
+            // Board stripe
+            ctx.fillStyle = '#f2c94c';
+            ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx + 6, by - 6, bw - 12, 12, 6) : (function(){ ctx.moveTo(bx+6,by-6); ctx.lineTo(bx+bw-6,by-6); ctx.lineTo(bx+bw-6,by+6); ctx.lineTo(bx+6,by+6); ctx.closePath(); })();
+            ctx.fill();
+            ctx.restore();
+
+            // Legs (connected to board via bindings)
+            ctx.save();
+            ctx.fillStyle = '#183242';
+            // left leg
+            ctx.beginPath(); ctx.ellipse(-12, 8, 6, 12, 0, 0, Math.PI * 2); ctx.fill();
+            // right leg
+            ctx.beginPath(); ctx.ellipse(12, 8, 6, 12, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+
+            // Bindings: two straps around the board and little blocks above the board to connect to feet
+            ctx.save();
+            ctx.fillStyle = '#111';
+            // left binding
+            ctx.fillRect(-22, -6, 20, 8);
+            // right binding
+            ctx.fillRect(2, -6, 20, 8);
+            // small risers connecting to feet
+            ctx.fillStyle = '#222';
+            ctx.fillRect(-14, -2, 6, 10);
+            ctx.fillRect(20, -2, 6, 10);
+            ctx.restore();
+
+            // Torso
+            ctx.save();
+            ctx.fillStyle = '#d6453b';
+            ctx.beginPath(); ctx.ellipse(0, -6, 14, 20, 0, 0, Math.PI * 2); ctx.fill();
+            // zipper
+            ctx.strokeStyle = '#aa3226'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, -22); ctx.lineTo(0, 4); ctx.stroke();
+            ctx.restore();
+
+            // Arms with yellow gloves
+            ctx.save();
+            ctx.fillStyle = '#d6453b';
+            ctx.beginPath(); ctx.ellipse(-22, -6, 5, 14, -0.5, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(22, -6, 5, 14, 0.5, 0, Math.PI * 2); ctx.fill();
+            // gloves
+            ctx.fillStyle = '#ffd700';
+            ctx.beginPath(); ctx.arc(-28, 6, 5, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(28, 6, 5, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+
+            // Head + red helmet (face only, larger — goggles removed)
+            ctx.save();
+            ctx.translate(0, -26);
+            // helmet (red) slightly larger to accommodate bigger face
+            ctx.fillStyle = '#e74c3c'; ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill();
+            // face: use screenshot if available, otherwise draw illustrated face
+            const headR = 11; // increased radius for larger face
+            if (window.snowFaceImage && window.snowFaceImage.complete) {
+                try {
+                    ctx.save();
+                    ctx.beginPath(); ctx.arc(0, 0, headR, 0, Math.PI * 2); ctx.clip();
+                    const img = window.snowFaceImage;
+                    const iw = img.naturalWidth || img.width;
+                    const ih = img.naturalHeight || img.height;
+                    let sx = 0, sy = 0, sw = iw, sh = ih;
+                    // crop to square center
+                    if (iw > ih) { sx = Math.floor((iw - ih) / 2); sw = ih; }
+                    else if (ih > iw) { sy = Math.floor((ih - iw) / 2); sh = iw; }
+                    ctx.drawImage(img, sx, sy, sw, sh, -headR, -headR, headR * 2, headR * 2);
+                    ctx.restore();
+                } catch (e) {
+                    ctx.fillStyle = '#f6c9b6'; ctx.beginPath(); ctx.arc(0, 0, headR, 0, Math.PI * 2); ctx.fill();
+                }
+            } else {
+                ctx.fillStyle = '#f6c9b6'; ctx.beginPath(); ctx.arc(0, 0, headR, 0, Math.PI * 2); ctx.fill();
+            }
+            // (Goggles removed as requested)
+            ctx.restore();
+
+            ctx.restore();
+        }
+
+        function drawObstacle(obstacle) {
+            if (obstacle.type === 'tree') {
+                // Tree trunk (vertical view)
+                ctx.fillStyle = '#8b4513';
+                ctx.fillRect(obstacle.x - 10, obstacle.y, 20, 70);
+                
+                // Tree branches/foliage (more realistic layered look)
+                // Bottom layer
+                ctx.fillStyle = '#1e5a1e';
+                ctx.beginPath();
+                ctx.arc(obstacle.x, obstacle.y + 15, 30, 0, Math.PI * 2);
+                ctx.fill();
+                // Middle layer
+                ctx.fillStyle = '#2d5016';
+                ctx.beginPath();
+                ctx.arc(obstacle.x - 12, obstacle.y + 8, 22, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(obstacle.x + 12, obstacle.y + 8, 22, 0, Math.PI * 2);
+                ctx.fill();
+                // Top layer
+                ctx.fillStyle = '#3d6b1e';
+                ctx.beginPath();
+                ctx.arc(obstacle.x, obstacle.y + 2, 20, 0, Math.PI * 2);
+                ctx.fill();
+                // Tree texture/bark
+                ctx.strokeStyle = '#654321';
+                ctx.lineWidth = 2;
+                for (let i = 0; i < 5; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(obstacle.x - 8, obstacle.y + 10 + i * 12);
+                    ctx.lineTo(obstacle.x + 8, obstacle.y + 10 + i * 12);
+                    ctx.stroke();
+                }
+            } else if (obstacle.type === 'rock') {
+                // Jagged boulder (not round)
+                ctx.fillStyle = '#6b6b6b';
+                ctx.beginPath();
+                // Create jagged, irregular shape
+                ctx.moveTo(obstacle.x - 18, obstacle.y + 25);
+                ctx.lineTo(obstacle.x - 22, obstacle.y + 15);
+                ctx.lineTo(obstacle.x - 15, obstacle.y + 8);
+                ctx.lineTo(obstacle.x - 5, obstacle.y + 5);
+                ctx.lineTo(obstacle.x + 8, obstacle.y + 10);
+                ctx.lineTo(obstacle.x + 20, obstacle.y + 8);
+                ctx.lineTo(obstacle.x + 22, obstacle.y + 18);
+                ctx.lineTo(obstacle.x + 18, obstacle.y + 28);
+                ctx.lineTo(obstacle.x + 8, obstacle.y + 30);
+                ctx.lineTo(obstacle.x - 5, obstacle.y + 28);
+                ctx.closePath();
+                ctx.fill();
+                // Darker shadows for depth
+                ctx.fillStyle = '#4a4a4a';
+                ctx.beginPath();
+                ctx.moveTo(obstacle.x - 18, obstacle.y + 25);
+                ctx.lineTo(obstacle.x - 22, obstacle.y + 15);
+                ctx.lineTo(obstacle.x - 15, obstacle.y + 8);
+                ctx.lineTo(obstacle.x - 5, obstacle.y + 5);
+                ctx.lineTo(obstacle.x - 8, obstacle.y + 20);
+                ctx.closePath();
+                ctx.fill();
+                // Highlight
+                ctx.fillStyle = '#8b8b8b';
+                ctx.beginPath();
+                ctx.moveTo(obstacle.x + 8, obstacle.y + 10);
+                ctx.lineTo(obstacle.x + 20, obstacle.y + 8);
+                ctx.lineTo(obstacle.x + 22, obstacle.y + 18);
+                ctx.lineTo(obstacle.x + 12, obstacle.y + 15);
+                ctx.closePath();
+                ctx.fill();
+            } else if (obstacle.type === 'baby') {
+                // Baby (top-down view - more realistic)
+                // Head (larger, more baby-like)
+                ctx.fillStyle = '#fdbcb4';
+                ctx.beginPath();
+                ctx.arc(obstacle.x, obstacle.y + 12, 18, 0, Math.PI * 2);
+                ctx.fill();
+                // Body (onesie/pajamas)
+                ctx.fillStyle = '#ffb6c1';
+                ctx.beginPath();
+                ctx.ellipse(obstacle.x, obstacle.y + 30, 14, 20, 0, 0, Math.PI * 2);
+                ctx.fill();
+                // Arms
+                ctx.fillStyle = '#fdbcb4';
+                ctx.beginPath();
+                ctx.arc(obstacle.x - 16, obstacle.y + 28, 6, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(obstacle.x + 16, obstacle.y + 28, 6, 0, Math.PI * 2);
+                ctx.fill();
+                // Legs
+                ctx.beginPath();
+                ctx.arc(obstacle.x - 8, obstacle.y + 45, 5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(obstacle.x + 8, obstacle.y + 45, 5, 0, Math.PI * 2);
+                ctx.fill();
+                // Eyes (bigger, more baby-like)
+                ctx.fillStyle = '#000';
+                ctx.beginPath();
+                ctx.arc(obstacle.x - 6, obstacle.y + 10, 3, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(obstacle.x + 6, obstacle.y + 10, 3, 0, Math.PI * 2);
+                ctx.fill();
+                // Mouth (small smile)
+                ctx.strokeStyle = '#000';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.arc(obstacle.x, obstacle.y + 16, 4, 0.2, Math.PI - 0.2);
+                ctx.stroke();
+                // Hair (small tuft)
+                ctx.fillStyle = '#8b4513';
+                ctx.beginPath();
+                ctx.arc(obstacle.x, obstacle.y + 2, 6, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function drawGroundObstacle(obstacle) {
+            // Snowboard rail (vertical view coming from top)
+            // Rail base
+            ctx.fillStyle = '#34495e';
+            ctx.fillRect(obstacle.x - 40, obstacle.y, 80, 8);
+            // Rail top (rounded)
+            ctx.fillStyle = '#7f8c8d';
+            ctx.beginPath();
+            ctx.ellipse(obstacle.x, obstacle.y + 4, 35, 3, 0, 0, Math.PI * 2);
+            ctx.fill();
+            // Rail shine/highlight
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+            ctx.beginPath();
+            ctx.ellipse(obstacle.x - 15, obstacle.y + 2, 20, 1.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+            // Rail supports
+            ctx.fillStyle = '#2c3e50';
+            ctx.fillRect(obstacle.x - 30, obstacle.y + 8, 4, 12);
+            ctx.fillRect(obstacle.x + 26, obstacle.y + 8, 4, 12);
+        }
+
+        function drawBackground() {
+            // Sky gradient
+            const skyGradient = ctx.createLinearGradient(0, 0, 0, canvas.height * 0.6);
+            skyGradient.addColorStop(0, '#87ceeb');
+            skyGradient.addColorStop(1, '#e0f6ff');
+            ctx.fillStyle = skyGradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height * 0.6);
+
+            // Mountains in background (more realistic and detailed)
+            // Far mountains (darker, more distant)
+            ctx.fillStyle = '#a0a0a0';
+            ctx.beginPath();
+            ctx.moveTo(0, canvas.height * 0.6);
+            ctx.lineTo(canvas.width * 0.15, canvas.height * 0.45);
+            ctx.lineTo(canvas.width * 0.3, canvas.height * 0.55);
+            ctx.lineTo(canvas.width * 0.5, canvas.height * 0.4);
+            ctx.lineTo(canvas.width * 0.7, canvas.height * 0.5);
+            ctx.lineTo(canvas.width * 0.85, canvas.height * 0.42);
+            ctx.lineTo(canvas.width, canvas.height * 0.48);
+            ctx.lineTo(canvas.width, canvas.height * 0.6);
+            ctx.closePath();
+            ctx.fill();
+
+            // Mid mountains (medium tone)
+            ctx.fillStyle = '#b8b8b8';
+            ctx.beginPath();
+            ctx.moveTo(0, canvas.height * 0.6);
+            ctx.lineTo(canvas.width * 0.2, canvas.height * 0.35);
+            ctx.lineTo(canvas.width * 0.4, canvas.height * 0.48);
+            ctx.lineTo(canvas.width * 0.6, canvas.height * 0.28);
+            ctx.lineTo(canvas.width * 0.8, canvas.height * 0.38);
+            ctx.lineTo(canvas.width, canvas.height * 0.32);
+            ctx.lineTo(canvas.width, canvas.height * 0.6);
+            ctx.closePath();
+            ctx.fill();
+
+            // Near mountains (lighter, more detailed)
+            ctx.fillStyle = '#d0d0d0';
+            ctx.beginPath();
+            ctx.moveTo(0, canvas.height * 0.6);
+            ctx.lineTo(canvas.width * 0.1, canvas.height * 0.4);
+            ctx.lineTo(canvas.width * 0.25, canvas.height * 0.32);
+            ctx.lineTo(canvas.width * 0.4, canvas.height * 0.42);
+            ctx.lineTo(canvas.width * 0.55, canvas.height * 0.26);
+            ctx.lineTo(canvas.width * 0.7, canvas.height * 0.35);
+            ctx.lineTo(canvas.width * 0.85, canvas.height * 0.28);
+            ctx.lineTo(canvas.width, canvas.height * 0.3);
+            ctx.lineTo(canvas.width, canvas.height * 0.6);
+            ctx.closePath();
+            ctx.fill();
+
+            // Mountain shadows/ridges for depth
+            ctx.strokeStyle = 'rgba(100, 100, 100, 0.3)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(canvas.width * 0.25, canvas.height * 0.32);
+            ctx.lineTo(canvas.width * 0.3, canvas.height * 0.38);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(canvas.width * 0.55, canvas.height * 0.26);
+            ctx.lineTo(canvas.width * 0.6, canvas.height * 0.32);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(canvas.width * 0.85, canvas.height * 0.28);
+            ctx.lineTo(canvas.width * 0.9, canvas.height * 0.34);
+            ctx.stroke();
+
+            // Snow caps on peaks (more detailed)
+            ctx.fillStyle = '#ffffff';
+            // Peak 1
+            ctx.beginPath();
+            ctx.moveTo(canvas.width * 0.25, canvas.height * 0.32);
+            ctx.lineTo(canvas.width * 0.28, canvas.height * 0.35);
+            ctx.lineTo(canvas.width * 0.22, canvas.height * 0.35);
+            ctx.closePath();
+            ctx.fill();
+            // Peak 2
+            ctx.beginPath();
+            ctx.moveTo(canvas.width * 0.55, canvas.height * 0.26);
+            ctx.lineTo(canvas.width * 0.58, canvas.height * 0.29);
+            ctx.lineTo(canvas.width * 0.52, canvas.height * 0.29);
+            ctx.closePath();
+            ctx.fill();
+            // Peak 3
+            ctx.beginPath();
+            ctx.moveTo(canvas.width * 0.85, canvas.height * 0.28);
+            ctx.lineTo(canvas.width * 0.88, canvas.height * 0.31);
+            ctx.lineTo(canvas.width * 0.82, canvas.height * 0.31);
+            ctx.closePath();
+            ctx.fill();
+
+            // Mountain texture/details
+            ctx.fillStyle = 'rgba(150, 150, 150, 0.2)';
+            for (let i = 0; i < 5; i++) {
+                const x = (canvas.width / 5) * i + Math.random() * 50;
+                const y = canvas.height * 0.4 + Math.random() * 50;
+                ctx.beginPath();
+                ctx.arc(x, y, 3, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Groomed slope (snow)
+            const slopeGradient = ctx.createLinearGradient(0, canvas.height * 0.6, 0, canvas.height);
+            slopeGradient.addColorStop(0, '#ffffff');
+            slopeGradient.addColorStop(1, '#f0f0f0');
+            ctx.fillStyle = slopeGradient;
+            ctx.fillRect(0, canvas.height * 0.6, canvas.width, canvas.height * 0.4);
+
+            // Groomed slope lines (cat tracks)
+            ctx.strokeStyle = 'rgba(200, 200, 200, 0.4)';
+            ctx.lineWidth = 2;
+            for (let i = 0; i < 8; i++) {
+                const y = canvas.height * 0.6 + (i * (canvas.height * 0.4 / 8));
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(canvas.width, y);
+                ctx.stroke();
+            }
+
+            // Lane dividers (groomed slope markers)
+            ctx.strokeStyle = 'rgba(139, 115, 85, 0.4)';
+            ctx.lineWidth = 3;
+            ctx.setLineDash([15, 10]);
+            for (let i = 1; i < 3; i++) {
+                ctx.beginPath();
+                ctx.moveTo(laneWidth * i, canvas.height * 0.6);
+                ctx.lineTo(laneWidth * i, canvas.height);
+                ctx.stroke();
+            }
+            ctx.setLineDash([]);
+        }
+
+        // Game logic
+        let lastLeftPress = false;
+        let lastRightPress = false;
+        let lastUpPress = false;
+
+        function updateSnowboarder() {
+            // Handle lane switching - allow movement to all 3 lanes with proper key press detection
+            const leftPressed = keys['ArrowLeft'];
+            const rightPressed = keys['ArrowRight'];
+            
+            // Only change lane on new key press (not while holding)
+            if (leftPressed && !lastLeftPress && snowboarder.lane > 0) {
+                snowboarder.lane--;
+                snowboarder.targetX = lanes[snowboarder.lane];
+                try { if (typeof window.playSwooshSound === 'function') window.playSwooshSound('left'); } catch (e) {}
+            }
+            if (rightPressed && !lastRightPress && snowboarder.lane < 2) {
+                snowboarder.lane++;
+                snowboarder.targetX = lanes[snowboarder.lane];
+                try { if (typeof window.playSwooshSound === 'function') window.playSwooshSound('right'); } catch (e) {}
+            }
+            
+            lastLeftPress = leftPressed;
+            lastRightPress = rightPressed;
+
+            // Smooth movement to target lane (faster for snappier feel)
+            const moveSpeed = 6;
+            if (Math.abs(snowboarder.x - snowboarder.targetX) > 1) {
+                snowboarder.x += (snowboarder.targetX - snowboarder.x) / moveSpeed;
+            } else {
+                snowboarder.x = snowboarder.targetX;
+            }
+
+            // Handle jumping - detect new press to play SFX, faster ascent while holding, and gentle fall
+            const upPressed = keys['ArrowUp'];
+            if (upPressed && !lastUpPress) {
+                // start of a new jump
+                if (!snowboarder.isJumping) {
+                    snowboarder.isJumping = true;
+                    snowboarder.jumpHeight = 0;
+                    try { if (typeof window.playJumpSound === 'function') window.playJumpSound(); } catch (e) {}
+                }
+            }
+
+            if (upPressed) {
+                // While holding up, increase jump height faster for snappier feel
+                if (snowboarder.jumpHeight < snowboarder.maxJumpHeight) {
+                    snowboarder.jumpHeight += snowboarder.jumpSpeed * 1.4;
+                }
+            } else {
+                // Not holding up - come down slightly faster for responsiveness
+                if (snowboarder.isJumping && snowboarder.jumpHeight > 0) {
+                    snowboarder.jumpHeight -= snowboarder.jumpSpeed * 1.6; // faster descent
+                    if (snowboarder.jumpHeight <= 0) {
+                        snowboarder.jumpHeight = 0;
+                        snowboarder.isJumping = false;
+                    }
+                }
+            }
+
+            // record up state for next frame
+            lastUpPress = upPressed;
+        }
+
+        function spawnObstacles() {
+            frameCount++;
+            
+            // Spawn lane obstacles (trees, rocks, babies)
+            if (frameCount % obstacleSpawnRate === 0) {
+                const types = ['tree', 'rock', 'baby'];
+                const type = types[Math.floor(Math.random() * types.length)];
+                
+                // Sometimes spawn two obstacles at once
+                const spawnTwo = Math.random() < 0.3; // 30% chance
+                
+                if (spawnTwo) {
+                    // Spawn two obstacles in different lanes
+                    const lanesToUse = [0, 1, 2];
+                    const shuffled = lanesToUse.sort(() => Math.random() - 0.5);
+                    const lane1 = shuffled[0];
+                    const lane2 = shuffled[1];
+                    const type2 = types[Math.floor(Math.random() * types.length)];
+                    
+                    obstacles.push({
+                        x: lanes[lane1],
+                        y: -80,
+                        lane: lane1,
+                        type: type
+                    });
+                    obstacles.push({
+                        x: lanes[lane2],
+                        y: -80,
+                        lane: lane2,
+                        type: type2
+                    });
+                } else {
+                    // Spawn single obstacle
+                    const lane = Math.floor(Math.random() * 3);
+                    obstacles.push({
+                        x: lanes[lane],
+                        y: -80,
+                        lane: lane,
+                        type: type
+                    });
+                }
+            }
+
+            // Spawn ground obstacles (rails) - from top like other obstacles
+            if (frameCount % (obstacleSpawnRate * 1.5) === 0) {
+                const lane = Math.floor(Math.random() * 3);
+                groundObstacles.push({
+                    x: lanes[lane],
+                    y: -50,
+                    lane: lane,
+                    type: 'rail'
+                });
+            }
+        }
+
+        function updateObstacles() {
+            // Update lane obstacles
+            for (let i = obstacles.length - 1; i >= 0; i--) {
+                obstacles[i].y += gameSpeed;
+                
+                // Remove off-screen obstacles and add score
+                if (obstacles[i].y > canvas.height) {
+                    score++;
+                    scoreDisplay.textContent = score;
+                    obstacles.splice(i, 1);
+                }
+            }
+
+            // Update ground obstacles
+            for (let i = groundObstacles.length - 1; i >= 0; i--) {
+                groundObstacles[i].y += gameSpeed;
+                
+                // Remove off-screen obstacles and add score
+                if (groundObstacles[i].y > canvas.height) {
+                    score++;
+                    scoreDisplay.textContent = score;
+                    groundObstacles.splice(i, 1);
+                }
+            }
+        }
+
+        function checkCollisions() {
+            const scale = 1 + (snowboarder.jumpHeight / snowboarder.maxJumpHeight) * 0.3;
+            const snowboarderY = snowboarder.groundY - snowboarder.jumpHeight;
+            const snowboarderSize = 50 * scale;
+            const snowboarderRect = {
+                x: snowboarder.x - snowboarderSize / 2,
+                y: snowboarderY - snowboarderSize / 2,
+                width: snowboarderSize,
+                height: snowboarderSize
+            };
+
+            // Check lane obstacle collisions (trees, rocks, babies)
+            for (let obstacle of obstacles) {
+                if (obstacle.lane === snowboarder.lane) {
+                    let obstacleRect;
+                    if (obstacle.type === 'tree') {
+                        obstacleRect = {
+                            x: obstacle.x - 25,
+                            y: obstacle.y,
+                            width: 50,
+                            height: 60
+                        };
+                    } else if (obstacle.type === 'rock') {
+                        obstacleRect = {
+                            x: obstacle.x - 20,
+                            y: obstacle.y,
+                            width: 40,
+                            height: 30
+                        };
+                    } else if (obstacle.type === 'baby') {
+                        obstacleRect = {
+                            x: obstacle.x - 15,
+                            y: obstacle.y,
+                            width: 30,
+                            height: 35
+                        };
+                    }
+
+                    if (snowboarderRect.x < obstacleRect.x + obstacleRect.width &&
+                        snowboarderRect.x + snowboarderRect.width > obstacleRect.x &&
+                        snowboarderRect.y < obstacleRect.y + obstacleRect.height &&
+                        snowboarderRect.y + snowboarderRect.height > obstacleRect.y) {
+                        gameOver();
+                        return;
+                    }
+                }
+            }
+
+            // Check ground obstacle collisions (rails - must jump over)
+            for (let obstacle of groundObstacles) {
+                if (obstacle.lane === snowboarder.lane) {
+                    const obstacleRect = {
+                        x: obstacle.x - 40,
+                        y: obstacle.y,
+                        width: 80,
+                        height: 20
+                    };
+
+                    // Only collide if not jumping high enough
+                    if (snowboarder.jumpHeight < 50) {
+                        if (snowboarderRect.x < obstacleRect.x + obstacleRect.width &&
+                            snowboarderRect.x + snowboarderRect.width > obstacleRect.x &&
+                            snowboarderRect.y + snowboarderRect.height > obstacleRect.y &&
+                            snowboarderRect.y < obstacleRect.y + obstacleRect.height) {
+                            gameOver();
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+
+        function increaseDifficulty() {
+            // Increase speed and spawn rate based on score
+            gameSpeed = baseSpeed + Math.floor(score / 10) * 0.5;
+            obstacleSpawnRate = Math.max(60, 120 - Math.floor(score / 5) * 5);
+        }
+
+        function gameOver() {
+            gameRunning = false;
+            finalScoreDisplay.textContent = score;
+            gameOverScreen.style.display = 'block';
+            // Play sad trumpet SFX on death and stop background music
+            try { if (typeof window.playSadTrumpetSound === 'function') window.playSadTrumpetSound(); } catch (e) {}
+            try { if (window.gameAudioControl) window.gameAudioControl.pause(); } catch (e) {}
+        }
+
+        function startGame() {
+            startScreen.style.display = 'none';
+            gameOverScreen.style.display = 'none';
+            gameRunning = true;
+            score = 0;
+            gameSpeed = baseSpeed;
+            obstacleSpawnRate = 120;
+            frameCount = 0;
+            obstacles = [];
+            groundObstacles = [];
+            snowboarder.x = lanes[1];
+            snowboarder.lane = 1;
+            snowboarder.targetX = lanes[1];
+            snowboarder.isJumping = false;
+            snowboarder.jumpHeight = 0;
+            scoreDisplay.textContent = '0';
+            // Start background music for gameplay (if available)
+            try {
+                if (window.gameAudioControl) {
+                    window.gameAudioControl.play();
+                    updateMusicButton(true);
+                } else {
+                    // fallback to audio element if present
+                    const bgMusic = document.getElementById('bgMusic');
+                    if (bgMusic) {
+                        bgMusic.currentTime = 0;
+                        bgMusic.play().then(() => updateMusicButton(true)).catch(() => updateMusicButton(false));
+                    }
+                }
+            } catch (e) {}
+            gameLoop();
+        }
+
+        function restartGame() {
+            startGame();
+        }
+
+        // Music control helpers (volume slider + toggle)
+        function updateMusicButton(playing) {
+            const musicToggle = document.getElementById('musicToggle');
+            if (!musicToggle) return;
+            musicToggle.textContent = playing ? '⏸︎' : '▶︎';
+            musicToggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
+        }
+
+        (function initMusicControls(){
+            const musicToggle = document.getElementById('musicToggle');
+            const bgMusic = document.getElementById('bgMusic');
+            const volSlider = document.getElementById('musicVolume');
+            if (!musicToggle || !volSlider) return;
+
+            // Unified music API: prefer HTMLAudio if file exists, otherwise use WebAudio generated loop
+            let backend = null; // { type: 'audio'|'webaudio', play(), pause(), setVolume(v), isPlaying(), fadeTo(v,d) }
+            let gameAudioCtx = null; // shared AudioContext for sequencer and SFX
+
+            // Helper: create simple WebAudio loop (ambient pad)
+            function createWebAudioLoop(initialVol = 0.35) {
+                try {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    const ctx = gameAudioCtx || (gameAudioCtx = new AudioContext());
+                    const master = ctx.createGain();
+                    master.gain.value = 0;
+
+                    // Short lowpass to tame harsh harmonics
+                    const masterFilter = ctx.createBiquadFilter();
+                    masterFilter.type = 'lowpass';
+                    masterFilter.frequency.value = 6000;
+                    masterFilter.Q.value = 0.7;
+                    master.connect(masterFilter);
+                    masterFilter.connect(ctx.destination);
+
+                    // Simple piano-like note generator using multiple harmonics + envelope
+                    function playNote(freq, when, duration) {
+                        const now = when || ctx.currentTime;
+
+                        // Create per-note gain (envelope)
+                        const noteGain = ctx.createGain();
+                        noteGain.gain.value = 0.0001;
+
+                        // Two oscillators for body and sparkle
+                        const o1 = ctx.createOscillator(); o1.type = 'sine'; o1.frequency.value = freq;
+                        const o2 = ctx.createOscillator(); o2.type = 'triangle'; o2.frequency.value = freq * 2;
+
+                        // Slight detune on o2 for warmth
+                        o2.detune.value = 5;
+
+                        // Per-note filter to shape timbre
+                        const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 3500;
+
+                        o1.connect(noteGain);
+                        o2.connect(noteGain);
+                        noteGain.connect(f);
+                        f.connect(master);
+
+                        // Envelope (quick attack, medium decay, gentle release)
+                        const A = 0.006;
+                        const D = Math.min(0.18, duration * 0.6);
+                        const S = 0.002;
+                        const R = 0.6;
+
+                        noteGain.gain.cancelScheduledValues(now);
+                        noteGain.gain.setValueAtTime(0.0001, now);
+                        noteGain.gain.linearRampToValueAtTime(1.0, now + A);
+                        noteGain.gain.exponentialRampToValueAtTime(0.001, now + A + D + R);
+
+                        o1.start(now);
+                        o2.start(now);
+                        o1.stop(now + A + D + R + 0.05);
+                        o2.stop(now + A + D + R + 0.05);
+                    }
+
+                    // Sequencer pattern - happy progression: C, G, Am, F (in Hz)
+                    const C4 = 261.63, D4 = 293.66, E4 = 329.63, F4 = 349.23, G4 = 392.00, A4 = 440.00;
+                    const pattern = [
+                        [C4, E4, G4],
+                        [G4, B4 = 493.88, D4],
+                        [A4, C4, E4],
+                        [F4, A4, C4]
+                    ];
+
+                    const tempo = 88; // comfortable happy tempo
+                    const beat = 60 / tempo; // seconds per beat
+
+                    let seqIndex = 0;
+                    let schedulerId = null;
+
+                    function schedule() {
+                        const now = ctx.currentTime + 0.05;
+                        const chord = pattern[seqIndex];
+
+                        // arpeggiate the chord with small rhythmic variation
+                        chord.forEach((f, i) => playNote(f, now + i * 0.08, beat * 0.9));
+
+                        // occasional upper melody note for variation
+                        if (seqIndex % 2 === 0) {
+                            playNote(chord[0] * 2, now + 0.48, beat * 0.45);
+                        }
+
+                        // simple bass hit to fill low end
+                        try {
+                            const bassFreq = chord[0] / 2;
+                            const bass = ctx.createOscillator(); bass.type = 'sawtooth'; bass.frequency.value = bassFreq;
+                            const bassGain = ctx.createGain(); bassGain.gain.value = 0.0001;
+                            bass.connect(bassGain); bassGain.connect(master);
+                            bassGain.gain.setValueAtTime(0.0001, now);
+                            bassGain.gain.linearRampToValueAtTime(0.28, now + 0.01);
+                            bassGain.gain.exponentialRampToValueAtTime(0.0001, now + beat * 0.9);
+                            bass.start(now);
+                            bass.stop(now + beat * 0.95 + 0.05);
+                        } catch (e) {}
+
+                        seqIndex = (seqIndex + 1) % pattern.length;
+                        schedulerId = setTimeout(schedule, beat * 1000 * 1); // next chord each beat
+                    }
+
+                    // Start scheduling
+                    schedule();
+
+                    return {
+                        type: 'webaudio',
+                        play() { if (ctx.state === 'suspended') ctx.resume(); master.gain.setTargetAtTime(initialVol, ctx.currentTime, 0.05); },
+                        pause() { master.gain.setTargetAtTime(0, ctx.currentTime, 0.05); },
+                        setVolume(v) { master.gain.value = v; },
+                        isPlaying() { return master.gain.value > 0.001; },
+                        fadeTo(v, d) { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(v, ctx.currentTime + d); }
+                    };
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            // Try HTMLAudio first
+            const tryAudio = () => {
+                if (!bgMusic) return null;
+                // If the element has a valid src, use it
+                if (bgMusic.getAttribute('src')) {
+                    return {
+                        type: 'audio',
+                        play() { return bgMusic.play(); },
+                        pause() { bgMusic.pause(); },
+                        setVolume(v) { bgMusic.volume = v; },
+                        isPlaying() { return !bgMusic.paused && !bgMusic.ended; },
+                        fadeTo(v, d) {
+                            // simple linear fade for HTMLAudio
+                            const start = bgMusic.volume;
+                            const steps = 20;
+                            const stepTime = (d*1000)/steps;
+                            let i = 0;
+                            const id = setInterval(() => {
+                                i++; const val = start + (v - start) * (i/steps); bgMusic.volume = Math.max(0, Math.min(1, val));
+                                if (i>=steps) clearInterval(id);
+                            }, stepTime);
+                        }
+                    };
+                }
+                return null;
+            };
+
+            const audioBackend = tryAudio();
+            if (audioBackend) {
+                backend = audioBackend;
+            } else {
+                // Fallback to WebAudio loop
+                const wa = createWebAudioLoop(0.4);
+                if (wa) backend = wa;
+            }
+
+            // Expose a jump SFX using the shared AudioContext so it's available to game logic
+            window.playJumpSound = function() {
+                try {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    const ctx = gameAudioCtx || (gameAudioCtx = new AudioContext());
+                    const now = ctx.currentTime;
+
+                    const o = ctx.createOscillator();
+                    o.type = 'triangle';
+                    o.frequency.setValueAtTime(420, now);
+                    o.frequency.exponentialRampToValueAtTime(1180, now + 0.12);
+
+                    const g = ctx.createGain();
+                    g.gain.setValueAtTime(0.0001, now);
+                    g.gain.linearRampToValueAtTime(1.0, now + 0.01);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+
+                    o.connect(g);
+                    g.connect(ctx.destination);
+                    o.start(now);
+                    o.stop(now + 0.38);
+                } catch (e) {
+                    // ignore errors
+                }
+            };
+
+            // Sad trumpet SFX for game over
+            window.playSadTrumpetSound = function() {
+                try {
+                    const ctx = gameAudioCtx || (gameAudioCtx = new (window.AudioContext || window.webkitAudioContext)());
+                    const now = ctx.currentTime;
+                    // Two detuned sawtooth oscillators for brassy timbre
+                    const o1 = ctx.createOscillator(); o1.type = 'sawtooth'; o1.frequency.value = 520;
+                    const o2 = ctx.createOscillator(); o2.type = 'sawtooth'; o2.frequency.value = 620; o2.detune.value = -20;
+                    const band = ctx.createBiquadFilter(); band.type = 'bandpass'; band.frequency.value = 700; band.Q.value = 1.2;
+                    const g = ctx.createGain(); g.gain.value = 0.0001;
+                    o1.connect(band); o2.connect(band); band.connect(g); g.connect(ctx.destination);
+                    // descending pitch for sad sounding trumpet
+                    o1.frequency.setValueAtTime(520, now);
+                    o1.frequency.exponentialRampToValueAtTime(260, now + 0.55);
+                    o2.frequency.setValueAtTime(620, now);
+                    o2.frequency.exponentialRampToValueAtTime(310, now + 0.55);
+                    g.gain.setValueAtTime(0.0001, now);
+                    g.gain.linearRampToValueAtTime(0.9, now + 0.02);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+                    o1.start(now); o2.start(now); o1.stop(now + 0.75); o2.stop(now + 0.75);
+                } catch (e) {}
+            };
+
+            // Swoosh sound for lane changes
+            window.playSwooshSound = function(direction) {
+                try {
+                    const ctx = gameAudioCtx || (gameAudioCtx = new (window.AudioContext || window.webkitAudioContext)());
+                    const now = ctx.currentTime;
+                    const bufferSize = Math.floor(ctx.sampleRate * 0.18);
+                    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                    const data = buffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize) * 0.6;
+                    const src = ctx.createBufferSource(); src.buffer = buffer;
+                    const filt = ctx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 2500;
+                    const pan = ctx.createStereoPanner(); pan.pan.value = direction === 'left' ? -0.5 : 0.5;
+                    const g = ctx.createGain(); g.gain.value = 0.0001;
+                    src.connect(filt); filt.connect(g); g.connect(pan); pan.connect(ctx.destination);
+                    g.gain.setValueAtTime(0.0001, now);
+                    g.gain.linearRampToValueAtTime(0.7, now + 0.01);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+                    // sweep filter for swoosh
+                    filt.frequency.setValueAtTime(1800, now);
+                    filt.frequency.exponentialRampToValueAtTime(400, now + 0.16);
+                    src.start(now); src.stop(now + 0.18);
+                } catch (e) {}
+            };
+
+            // Volume management and persistence
+            const storedVol = localStorage.getItem('gameBgVolume');
+            const vol = storedVol !== null ? parseFloat(storedVol) : 0.5;
+            if (backend) backend.setVolume(vol);
+            if (volSlider) volSlider.value = vol;
+
+            // Update UI state
+            updateMusicButton(backend && backend.isPlaying());
+
+            // Expose a simple API so other game code can start/stop music when gameplay starts/ends
+            window.gameAudioControl = {
+                play() { try { if (backend) backend.play(); } catch (e) {} },
+                pause() { try { if (backend) backend.pause(); } catch (e) {} },
+                setVolume(v) { try { if (backend) backend.setVolume(v); } catch (e) {} }
+            };
+
+            // Toggle play/pause
+            musicToggle.addEventListener('click', () => {
+                if (!backend) return;
+                if (backend.isPlaying()) {
+                    backend.fadeTo(0, 0.4);
+                    setTimeout(() => backend.pause(), 450);
+                    updateMusicButton(false);
+                } else {
+                    backend.play();
+                    backend.fadeTo(vol, 0.6);
+                    updateMusicButton(true);
+                }
+            });
+
+            // Volume slider
+            volSlider.addEventListener('input', (e) => {
+                const v = parseFloat(e.target.value);
+                if (backend) backend.setVolume(v);
+                try { localStorage.setItem('gameBgVolume', String(v)); } catch (err) {}
+            });
+
+            // If using HTMLAudio, listen for error and fall back to WebAudio
+            if (bgMusic) {
+                bgMusic.addEventListener('error', () => {
+                    // if audio fails, create webaudio fallback
+                    const wa = createWebAudioLoop(vol);
+                    if (wa) backend = wa;
+                });
+            }
+
+            // Keyboard shortcut: M to mute/unmute
+            document.addEventListener('keydown', (e) => {
+                if (e.key.toLowerCase() === 'm') {
+                    if (!backend) return;
+                    if (backend.isPlaying()) {
+                        backend.fadeTo(0, 0.4);
+                        setTimeout(() => backend.pause(), 450);
+                        updateMusicButton(false);
+                    } else {
+                        backend.play();
+                        const targetVol = parseFloat(volSlider.value || '0.5');
+                        backend.fadeTo(targetVol, 0.6);
+                        updateMusicButton(true);
+                    }
+                }
+            });
+        })();
+
+        function gameLoop() {
+            if (!gameRunning) return;
+
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Update game state
+            updateSnowboarder();
+            spawnObstacles();
+            updateObstacles();
+            checkCollisions();
+            increaseDifficulty();
+
+            // Draw everything
+            drawBackground();
+            
+            // Draw obstacles
+            obstacles.forEach(drawObstacle);
+            groundObstacles.forEach(drawGroundObstacle);
+            
+            // Draw snowboarder
+            drawSnowboarder();
+
+            requestAnimationFrame(gameLoop);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+/* ===== THEME: Beige / Tan / Black & White ===== */
+:root {
+    --primary-color: #bfa98a; /* warm tan */
+    --accent-color: #8b6f53;  /* darker tan */
+    --background-color: #f6f2ec; /* off-white */
+    --text-color: #111111; /* near black */
+    --nav-bg: #efe6da; /* light beige */
+    --card-bg: #ffffff;
+    --muted: #7a6a58;
+}
+
+/* Reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Navigation */
+nav { background: var(--nav-bg); padding: 0.75rem 1rem; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 6px rgba(16,20,24,0.04); }
+nav ul { list-style: none; display: flex; justify-content: center; gap: 1.5rem; }
+nav a { color: var(--text-color); text-decoration: none; padding: 0.45rem 0.9rem; border-radius: 6px; font-weight: 600; }
+nav a:hover { background: rgba(139,107,77,0.06); color: var(--accent-color); }
+
+/* Ensure no default blue link color anywhere */
+a { color: var(--text-color); text-decoration: none; }
+a:visited { color: var(--text-color); }
+a:hover { color: var(--accent-color); }
+
+/* Page container */
+.container { max-width: 1100px; margin: 5.5rem auto 3rem; padding: 0 1rem; }
+
+h1 { font-size: 2rem; color: var(--accent-color); margin-bottom: 0.75rem; }
+h2 { color: var(--accent-color); margin-top: 1.5rem; margin-bottom: 0.75rem; }
+
+/* Cards */
+.hobby-grid, .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+.card, .hobby-card { background: var(--card-bg); border-radius: 10px; box-shadow: 0 8px 20px rgba(16,20,24,0.06); overflow: hidden; }
+.card img, .hobby-card img { width: 100%; height: auto; max-height: 520px; object-fit: contain; display: block; background: var(--background-color); }
+
+/* Ensure full body is visible: use contain and preserve aspect ratio.
+    Use classes for small additional positioning if needed, but default is contain. */
+.snow-image, .surf-image { object-fit: contain; height: auto; max-height: 520px; object-position: center top; }
+.card .content, .hobby-content { padding: 1.25rem; }
+.hobby-title { font-size: 1.1rem; color: var(--accent-color); font-weight: 700; margin-bottom: 0.5rem; }
+.hobby-description { color: var(--text-color); font-size: 0.98rem; line-height: 1.6; text-align: justify; }
+
+/* Buttons / CTAs */
+.cta-button, .resume-download-button { display: inline-block; padding: 0.9rem 1.4rem; background: var(--accent-color); color: #fff; text-decoration: none; border-radius: 8px; font-weight: 700; }
+.cta-button:hover, .resume-download-button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(16,20,24,0.08); }
+
+/* Footer */
+footer { text-align: center; padding: 2rem; margin-top: 3rem; color: var(--muted); }
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    nav ul { flex-direction: column; gap: 0.6rem; }
+    .card img, .hobby-card img { max-height: 280px; }
+    .snow-image, .surf-image { max-height: 280px; object-position: center top; }
+}
+
+/* Make hobby cards layout stable and neat when images vary in height */
+.hobby-card { display: flex; flex-direction: column; }
+.hobby-card img { align-self: stretch; }
+.hobby-content { flex: 1 1 auto; }
+
+/* small utility */
+.muted { color: var(--muted); }
+

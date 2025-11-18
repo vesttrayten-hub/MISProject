@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trayten Vest - Discover UMD</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8b7355;
+            --secondary-color: #d4c4a8;
+            --accent-color: #a0826d;
+            --background-color: #ffffff;
+            --text-color: #1f2937;
+            --card-bg: #faf9f7;
+            --border-color: #d4c4a8;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            min-height: 100vh;
+            padding: 6rem 2rem 2rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .discover-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .discover-header h1 {
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .discover-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 3rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .umd-logo {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .umd-logo img {
+            max-width: 300px;
+            height: auto;
+        }
+
+        .discover-text {
+            color: var(--text-color);
+            line-height: 1.9;
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        .discover-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        nav {
+            background: var(--card-bg);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+            background: rgba(139, 115, 85, 0.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: var(--card-bg);
+            color: var(--text-color);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            margin-top: 3rem;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            color: var(--text-color);
+            z-index: 1001;
+        }
+
+        @media (max-width: 768px) {
+            .discover-header h1 {
+                font-size: 2rem;
+            }
+
+            .discover-content {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Menu -->
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="hobbies.html">Hobbies</a></li>
+            <li><a href="discover.html">Discover UMD</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="career.html">Career</a></li>
+            <li><a href="game.html">Game</a></li>
+        </ul>
+    </nav>
+
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <div class="container">
+        <div class="discover-header">
+            <img src="images/university-of-minnesota-duluth_logo.png" alt="UMD Logo" style="max-width:240px; display:block; margin:0 auto 1rem;" />
+            <h1>Why I Chose UMD</h1>
+        </div>
+
+        <!-- Embedded YouTube video for Discover page -->
+        <div style="max-width:980px;margin:0 auto 1.5rem;padding:0 1rem;">
+            <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:1rem;box-shadow:0 4px 15px rgba(16,20,24,0.08);">
+                <iframe src="https://www.youtube.com/embed/MNlOESSCBys?si=PzfcuDcaSxudc_m8" title="Discover UMD Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>
+            </div>
+        </div>
+
+        <div class="discover-content">
+            <div class="discover-text">
+                <p>
+                    I chose to move out of state from Kansas to Minnesota to attend the University of Minnesota Duluth. What first sparked my interest in UMD, was how they pride themselves on their outdoor recreation. I originally wanted to go to a college with a ski hill nearby, and UMD was perfect for me with Spirit Mountain less than 20 minutes away. Before I became a student at UMD, I was nowhere near as intrigued with the outdoors as I am now. UMD has given me the opportunity to experience the outdoors in a way I never would have imagined before. Although I have been backpacking since I was a child, I have never been as passionate about it or consistent as I am now. Backpacking and hiking and two very important outlets for me in the warmer seasons, and snowboarding is my most loved sport. Being a student at UMD has given me the opportunity to do these things practically whenever I want.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Trayten Vest. All rights reserved.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const icon = document.querySelector('.theme-toggle i');
+            if (document.body.classList.contains('dark-mode')) {
+                icon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                icon.classList.replace('fa-sun', 'fa-moon');
+            }
+        }
+    </script>
+</body>
+</html>
+
